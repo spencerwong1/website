@@ -1,0 +1,24 @@
+{
+  "name": "website",
+  "private": true,
+  "description": "Development checks only. The site itself has no dependencies.",
+  "scripts": {
+    "start": "node tests/server.mjs",
+    "lint:html": "html-validate \"*.html\"",
+    "lint:css": "stylelint \"*.css\"",
+    "lint:js": "eslint .",
+    "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
+    "test:ui": "playwright test",
+    "check": "npm run lint && npm run test:ui"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "html-validate": "^10.17.1",
+    "stylelint": "^16.26.1",
+    "stylelint-config-standard": "^39.0.1"
+  }
+}
