@@ -13,3 +13,4 @@ Design explorations for the chess-themed portfolio. Each file is a standalone HT
 | `8-on-the-board.html` | Fully chess-themed: board frame, piece tabs, profile and projects on one screen, small board for each story. |
 | `10-simple.html` | The simple one: plain page, profile and project list on one screen, and a single column of five squares for each story. |
 | `11-simple-on-a-board.html` | Version 10 on a faint chessboard backdrop. A project opens as a large story panel, with the pawn column on the side. |
+| `12-pawn-on-the-backdrop.html` | The backdrop is the board: projects sit in its squares, and the pawn climbs its first column beside a large story panel. |
