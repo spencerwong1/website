@@ -11,3 +11,4 @@ Design explorations for the chess-themed portfolio. Each file is a standalone HT
 | `6-pick-a-project.html` | Pick a project from a list, then one pawn plays its story and promotes. |
 | `7-one-screen.html` | Version 6 on a single screen, with no page scroll. |
 | `8-on-the-board.html` | Fully chess-themed: board frame, piece tabs, profile and projects on one screen, small board for each story. |
+| `10-simple.html` | The simple one: plain page, profile and project list on one screen, and a single column of five squares for each story. |
