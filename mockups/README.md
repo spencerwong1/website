@@ -15,4 +15,4 @@ Design explorations for the chess-themed portfolio. Each file is a standalone HT
 | `11-simple-on-a-board.html` | Version 10 on a faint chessboard backdrop. A project opens as a large story panel, with the pawn column on the side. |
 | `12-pawn-on-the-backdrop.html` | The backdrop is the board: projects sit in its squares, and the pawn climbs its first column beside a large story panel. |
 | `13-six-projects.html` | Version 12 with all six projects from the old site in a 3×2 block, including CryptoKraker and Chess. |
-| `14-move-the-pawn.html` | Player-bar header (flag, rating, Sydney chess clock). Visitors move the pawn themselves with a bouncing arrow, the ↑ and ↓ keys, or by clicking a passed square. |
+| `14-move-the-pawn.html` | Player-bar header with a small portrait. Visitors move the pawn themselves with a bouncing arrow, the ↑ and ↓ keys, or by clicking a passed square. |
