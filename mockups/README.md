@@ -1,0 +1,13 @@
+# Design mockups
+
+Design explorations for the chess-themed portfolio. Each file is a standalone HTML page: open it in a browser. They are not part of the site and are not linked from it.
+
+| File | Idea |
+| --- | --- |
+| `2-scoresheet.html` | Profile card with a small board. Tapping a piece swaps the card for a scoresheet. |
+| `3-pawn-story.html` | Split screen. Scrolling moves one pawn up the board through Spencer's career. |
+| `4-profile-then-projects.html` | Profile first, then a pawn climbing through the projects. |
+| `5-a-story-for-each-pawn.html` | One pawn per project, each climbing Why, Problem, Build and Result. |
+| `6-pick-a-project.html` | Pick a project from a list, then one pawn plays its story and promotes. |
+| `7-one-screen.html` | Version 6 on a single screen, with no page scroll. |
+| `8-on-the-board.html` | Fully chess-themed: board frame, piece tabs, profile and projects on one screen, small board for each story. |

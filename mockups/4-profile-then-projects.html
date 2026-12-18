@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spencer Wong — profile then projects mockup</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbf6ea;--navy:#14233f;--sq2:#223760;--brass:#d2a64c;--mute:#4b5870;--h:64px;--s:calc((100vh - var(--h))/8)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--navy);font:400 16px/1.55 Inter,sans-serif}
+h1,h2{font-family:"Cormorant Garamond",serif;font-weight:700;line-height:1;margin:0;letter-spacing:-.01em}h1{font-size:clamp(40px,4.4vw,64px)}h2{font-size:clamp(44px,4.8vw,70px)}
+a{color:inherit}:focus-visible{outline:3px solid #8a6414;outline-offset:3px}.board :focus-visible{outline-color:#fff;outline-offset:-3px}
+header{position:sticky;top:0;z-index:5;height:var(--h);padding:0 40px;display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-bottom:1px solid #14233f22}
+header a{text-decoration:none}header>a{font:700 25px "Cormorant Garamond",serif}header nav{display:flex;gap:26px;font-weight:500;font-size:15px}header nav a:hover{text-decoration:underline}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.board{position:sticky;top:var(--h);height:calc(100vh - var(--h));overflow:hidden;background:conic-gradient(var(--sq2) 25%,var(--navy) 0 50%,var(--sq2) 0 75%,var(--navy) 0) calc(50% + var(--s)/2) 0/calc(2*var(--s)) calc(2*var(--s))}
+.cell{position:absolute;width:var(--s);height:var(--s);left:calc(50% - var(--s)/2 + var(--x)*var(--s));bottom:calc((var(--r) - 1)*var(--s))}
+.trail{background:var(--brass);opacity:0;transition:opacity .4s}.trail.on{opacity:.3}
+.piece{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#f6efdf;text-decoration:none;font-size:13px;font-weight:600;line-height:1.2;transition:background .3s,color .3s}
+.piece svg{width:56%;height:62%;transition:transform .15s}.piece:hover svg{transform:translateY(-4px)}.piece[aria-current]{background:var(--brass);color:var(--navy)}
+.pawn{color:var(--brass);display:grid;place-items:center;transition:bottom .55s ease-in-out,left .55s ease-in-out;pointer-events:none;z-index:2}.pawn svg{grid-area:1/1;width:74%;height:84%;transition:opacity .3s}.pawn .q{opacity:0}.pawn.queen .q{opacity:1}.pawn.queen .p{opacity:0}
+.eval{position:absolute;right:0;top:0;bottom:0;width:12px;background:#0b1528}.eval i{position:absolute;inset:auto 0 0;height:calc(var(--p)*100%);background:#f6efdf;transition:height .55s ease-in-out}
+section{min-height:calc(100vh - var(--h));scroll-margin-top:var(--h);padding:48px clamp(32px,5vw,84px);display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid #14233f1c}
+.note{font-weight:600;color:#80601c;margin:0 0 10px;font-size:17px}.lead{font-size:20px;margin:14px 0 0;max-width:32em}
+.me{display:flex;gap:28px;align-items:center}.face{width:150px;height:180px;flex:none;background:var(--navy);color:#f6efdf;display:grid;place-items:end center}.face svg{width:84%;height:88%}
+.title{display:inline-block;background:var(--navy);color:#f0c66d;font:600 17px/1 Inter,sans-serif;padding:6px 9px;vertical-align:middle;margin:0 12px 6px 0;letter-spacing:0}.role{margin:8px 0 0;font-size:18px}
+dl{margin:30px 0 0}dl div{display:flex;gap:16px;padding:9px 0;border-top:1px solid #14233f26}dt{width:9.5em;flex:none;color:var(--mute)}dd{margin:0}.todo{font-style:italic;color:#80601c}
+table{width:100%;border-collapse:collapse;margin:26px 0 0}th,td{border:1px solid #14233f33;padding:10px 12px;text-align:left;vertical-align:top}thead th{font-size:13px;background:#14233f0d}tbody th{width:2.6em;font-weight:500;text-align:right}td:nth-child(2){width:38%;color:var(--mute)}td:last-child{font-weight:500}
+.mark{display:inline-block;margin-left:8px;background:var(--navy);color:#f0c66d;font-weight:600;font-size:14px;line-height:1;padding:4px 7px}
+.js tbody tr,.js .result{opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;transition-delay:calc(var(--i)*140ms)}.js .seen tbody tr,.js .seen .result{opacity:1;transform:none}
+.result{display:flex;gap:14px;align-items:baseline;margin:18px 0 0}.result b{font:700 32px/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums}
+.go{align-self:flex-start;margin-top:28px;background:var(--navy);color:#fbf6ea;font-weight:600;padding:12px 22px;text-decoration:none}.go:hover{background:#2a4272}.kings{display:flex;margin-bottom:22px}.kings svg{width:92px;height:114px}.kings svg:first-child{transform:rotate(9deg)}.kings svg:last-child{transform:rotate(-9deg);color:#b98b2e}.old{margin:34px 0 0}
+@media(max-width:820px){:root{--s:calc(100vw/7);--strip:calc(2*var(--s) + 22px)}header{padding:0 20px}header nav{gap:16px;font-size:14px}header>a{font-size:22px}
+.split{display:block}.board{height:var(--strip);z-index:4;background-position:0 0;background-size:calc(2*var(--s)) calc(2*var(--s) + 28px)}.cell{left:calc((var(--r) - 2)*var(--s));bottom:auto;top:0}.piece{height:calc(var(--s) + 14px);font-size:11px}.piece svg{height:58%}.pawn,.trail{top:calc(var(--s) + 14px)}.pawn{height:var(--s)}.trail{height:var(--s)}
+.eval{top:auto;left:0;width:auto;height:8px}.eval i{inset:0 auto 0 0;height:auto;width:calc(var(--p)*100%);transition:width .55s ease-in-out}
+section{min-height:calc(100svh - var(--h) - var(--strip));scroll-margin-top:calc(var(--h) + var(--strip));padding:36px 20px}.me{gap:18px}.face{width:92px;height:116px}h1{font-size:34px}h2{font-size:42px}.title{display:table}.role{font-size:16px}.lead{font-size:18px}dt{width:8.6em}th,td{padding:8px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* v4: profile first, then projects on a 4-rank board */
+:root{--s:calc((100vh - var(--h))/4)}
+.cell{bottom:calc((var(--r) - 5)*var(--s))}
+.profile{min-height:calc(100vh - var(--h));padding:48px 40px;display:flex;align-items:center;justify-content:center;border:0;background:conic-gradient(#f2ead7 25%,transparent 0 50%,#f2ead7 0 75%,transparent 0) 50% 0/calc((100vh - var(--h))/2) calc((100vh - var(--h))/2)}
+.pcard{display:grid;grid-template-columns:340px 1fr;width:min(1040px,100%);background:#fffdf7;box-shadow:0 18px 44px #14233f2b}
+.pcard .face{width:auto;height:auto;min-height:440px}.pcard .face svg{width:76%;height:auto;aspect-ratio:100/124}.pbody{padding:44px 48px}
+.pcard h1{font-size:clamp(40px,4.4vw,62px)}.pcard dl{margin-top:24px}.btns{display:flex;gap:24px;align-items:center;margin-top:28px}.btns .go{margin:0}.btns .alt{font-weight:600;text-underline-offset:4px}
+.piece{font-size:17px;gap:8px}.piece svg{width:46%;height:60%}.pawn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:17px;line-height:1.2}
+.pawn div{width:46%;height:60%;display:grid}.pawn div svg{width:100%;height:100%}.pawn:after{content:"\00a0"}.goal svg{opacity:.28;transition:opacity .3s}.goal.done svg{opacity:0}.goal[aria-current]{background:none;color:#f6efdf}
+#projects{scroll-margin-top:var(--h)}.split section{scroll-margin-top:var(--h)}
+.end{min-height:0;background:var(--navy);color:#f6efdf;padding:72px 40px;align-items:center;text-align:center;border:0}.end .kings svg:last-child{color:var(--brass)}.end .lead{margin-bottom:0}.end .go{align-self:center;background:var(--brass);color:var(--navy)}.end .go:hover{background:#e2ba66}.end .old{margin-top:24px}
+@media(max-width:820px){header nav a[href="#projects"]{display:none}:root{--s:25vw;--row:82px;--strip:calc(2*var(--row))}.board{background-size:50vw var(--strip)}.cell{bottom:auto;left:calc((var(--r) - 5)*25vw);height:var(--row)!important}.piece{font-size:12px;gap:3px}.pawn,.trail,.goal{top:var(--row)!important}.pawn{font-size:12px;gap:3px}.piece svg,.pawn div{height:60%}
+.split section{scroll-margin-top:calc(var(--h) + var(--strip))}.profile{padding:20px;background-size:50vw 50vw;background-position:0 0}.pcard{grid-template-columns:1fr}.pcard .face{min-height:0;height:190px}.pcard .face svg{width:auto;height:165px}.pbody{padding:26px 22px}.pcard .title{display:inline-block}.pcard h1{font-size:36px}.btns{flex-wrap:wrap;gap:18px}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="base"><path d="M22 100h56l5 12H17z"/><rect x="12" y="114" width="76" height="8" rx="2"/></g>
+<symbol id="queen" viewBox="0 0 100 124"><circle cx="50" cy="10" r="7"/><path d="M14 28l17 17 8-25 11 21 11-21 8 25 17-17-13 37H27z"/><rect x="25" y="68" width="50" height="7" rx="3"/><path d="M34 78h32c0 10 4 15 9 20H25c5-5 9-10 9-20z"/><use href="#base"/></symbol>
+<symbol id="king" viewBox="0 0 100 124"><path d="M46 2h8v8h9v8h-9v9h-8v-9h-9v-8h9z"/><path d="M50 29c8 0 12 5 13 10 12-4 23 3 21 14-1 6-5 10-9 13H25c-4-3-8-7-9-13-2-11 9-18 21-14 1-5 5-10 13-10z"/><rect x="25" y="68" width="50" height="7" rx="3"/><path d="M34 78h32c0 10 4 15 9 20H25c5-5 9-10 9-20z"/><use href="#base"/></symbol>
+<symbol id="rook" viewBox="0 0 100 124"><path d="M22 18h14v10h8V18h12v10h8V18h14v24l-10 9H32l-10-9z"/><path d="M33 54h34l4 44H29z"/><use href="#base"/></symbol>
+<symbol id="knight" viewBox="0 0 100 124"><path fill-rule="evenodd" d="M43 12l7 11c22 3 33 22 33 46 0 12-3 22-6 29H27c0-17 9-25 19-35-8 1-13 4-18 10-4 4-9 4-12 0-4-4-4-8-1-12l14-23c2-9 5-14 11-17zM42 35a4 4 0 100 8 4 4 0 000-8z"/><use href="#base"/></symbol>
+<symbol id="pawn" viewBox="0 0 100 124"><circle cx="50" cy="32" r="19"/><rect x="30" y="52" width="40" height="7" rx="3"/><path d="M39 61h22c0 17 6 28 15 37H24c9-9 15-20 15-37z"/><use href="#base"/></symbol>
+<symbol id="bishop" viewBox="0 0 100 124"><circle cx="50" cy="9" r="6"/><path fill-rule="evenodd" d="M50 17c14 10 23 22 23 34 0 7-4 12-9 15H36c-5-3-9-8-9-15 0-12 9-24 23-34zM53 30l-5 17 6 2 5-17z"/><rect x="28" y="68" width="44" height="7" rx="3"/><path d="M37 78h26c0 10 5 15 11 20H26c6-5 11-10 11-20z"/><use href="#base"/></symbol></defs></svg>
+<header><a href="#you">Spencer Wong</a><nav aria-label="Links"><a href="#projects">Projects</a><a href="#you">Resume</a><a href="https://github.com/spencerwong1">GitHub</a><a href="https://linkedin.com/in/spencerwongg">LinkedIn</a></nav></header>
+<section class="profile" id="you"><div class="pcard"><div class="face"><svg aria-hidden="true" fill="currentColor"><use href="#pawn"/></svg></div><div class="pbody"><h1><span class="title">AI</span>Spencer Wong</h1><p class="role">AI Systems Engineer at Fujitsu</p>
+<dl><div><dt>Now</dt><dd>Building AI agents and multilingual RAG</dd></div><div><dt>Studied</dt><dd>UNSW, Computer Science / Commerce (FinTech)</dd></div><div><dt>Rating</dt><dd class="todo">yours to add</dd></div><div><dt>Favourite opening</dt><dd class="todo">yours to add</dd></div><div><dt>Best game</dt><dd><a href="#liftature">Liftature</a>, gym advice from real research</dd></div></dl>
+<div class="btns"><a class="go" href="#projects">See my projects</a><a class="alt" href="#you">Resume</a></div></div></div></section>
+<div class="split" id="projects"><nav class="board" id="board" aria-label="Projects"></nav><main id="story"></main></div>
+<section class="end" id="contact"><div class="kings"><svg aria-hidden="true" fill="currentColor"><use href="#king"/></svg><svg aria-hidden="true" fill="currentColor"><use href="#king"/></svg></div><h2>Good game.</h2><p class="lead">Fancy making the next move together?</p><a class="go" href="https://linkedin.com/in/spencerwongg">Message me on LinkedIn</a><p class="old"><a href="https://spencerwong1.github.io/">Fancy a game?</a></p></section>
+<script>
+document.documentElement.classList.add("js");
+const ic=(p,c="")=>`<svg class="${c}" aria-hidden="true" fill="currentColor"><use href="#${p}"/></svg>`,names={"!":"Good move","!!":"Brilliant move"};
+// r = rank the pawn stands on, x = which side of the pawn the piece stands
+const chapters=[
+{id:"msghub",r:6,x:-1,piece:"rook",name:"MsgHub",note:"1. e6",lead:"A messaging project in Python.",moves:[["Two computers need to talk","Connect them with Python sockets"]],result:["1–0","More of this story to come"]},
+{id:"ezmail",r:7,x:1,piece:"knight",name:"Ez-mail",note:"2. e7",lead:"An email app I made for my mum.",moves:[["Email is too complicated for Mum","Build her a simpler one","!!"]],result:["1–0","Happy mum"],link:["Open Ez-mail","https://spencerwong1.github.io/ezmail/"]},
+{id:"liftature",r:8,x:0,goal:true,piece:"queen",name:"Liftature",note:"3. e8=Q",lead:"Gym advice from real research, with a link to every paper.",moves:[["Gym advice is hard to trust","Answer only from open-access research"],["Readers want to check it themselves","Link every answer to its papers"],["Good papers get buried","Add a reranker: 71% to 80%","!"],["Answers take 15.1s","Cut that to 9.9s","!"],["Does it really work?","93% top-5 retrieval on 133 test questions","!!"]],result:["1–0","500+ questions asked so far"],link:["Try Liftature","https://liftature.streamlit.app"]}];
+const sheet=c=>`<table><thead><tr><th scope="col">Move</th><th scope="col">The problem</th><th scope="col">My reply</th></tr></thead><tbody>${c.moves.map((m,n)=>`<tr style="--i:${n}"><th scope="row">${n+1}.</th><td>${m[0]}</td><td>${m[1]}${m[2]?`<span class="mark" role="img" aria-label="${names[m[2]]}" title="${names[m[2]]}">${m[2]}</span>`:""}</td></tr>`).join("")}</tbody></table><div class="result" style="--i:${c.moves.length}"><b>${c.result[0]}</b><span>${c.result[1]}</span></div>`;
+story.innerHTML=chapters.map(c=>`<section id="${c.id}"><p class="note">${c.note}</p><h2>${c.name}</h2><p class="lead">${c.lead}</p>${sheet(c)}${c.link?`<a class="go" href="${c.link[1]}">${c.link[0]}</a>`:""}</section>`).join("");
+board.innerHTML=[5,6,7,8].map(r=>`<div class="cell trail" style="--x:0;--r:${r}"></div>`).join("")+chapters.map(c=>`<a class="cell piece${c.goal?" goal":""}" href="#${c.id}" style="--x:${c.x};--r:${c.r}">${ic(c.piece)}${c.name}</a>`).join("")+`<div class="cell pawn" aria-hidden="true" style="--x:0;--r:5"><div>${ic("pawn","p")}${ic("queen","q")}</div></div>`;
+const pawn=board.querySelector(".pawn"),trail=[...board.querySelectorAll(".trail")],secs=chapters.map(c=>document.getElementById(c.id)),goal=board.querySelector(".goal");let at=null;
+// -1 means the pawn is still on its starting square
+function update(){const top=innerWidth>820?64:64+board.offsetHeight,line=top+(innerHeight-top)*.4;let n=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=line)n=i});
+if(n===at)return;at=n;secs[n]?.classList.add("seen");const q=!!chapters[n]?.goal;pawn.style.setProperty("--r",n<0?5:chapters[n].r);pawn.classList.toggle("queen",q);goal.classList.toggle("done",q);trail.forEach((t,i)=>t.classList.toggle("on",i<=n+1));
+board.querySelectorAll(".piece").forEach((p,i)=>i===n?p.setAttribute("aria-current","true"):p.removeAttribute("aria-current"))}
+addEventListener("scroll",update,{passive:true});addEventListener("resize",update);if(location.hash)document.querySelector(location.hash)?.scrollIntoView();update();
+</script></body></html>
