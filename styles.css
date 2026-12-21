@@ -3,9 +3,9 @@
   Use relative url() paths, e.g. url("assets/images/example.webp").
 
   The page never scrolls. Below the header, the backdrop is a chessboard of
-  square --q: 8 files by 5 ranks on desktop, 3½ files on phones. The home
-  view and the project view are grids of the same squares, so everything
-  lands on the board.
+  square --q: 8 files by 5 ranks on desktop and any landscape screen, and
+  3½ files on portrait phones and tablets. The home view and the project
+  view are grids of the same squares, so everything lands on the board.
 */
 
 :root {
@@ -269,7 +269,8 @@ dd {
 }
 
 .tile b {
-  font: 700 clamp(16px, calc(var(--q) * 0.15), 27px)/1.1 "Cormorant Garamond", serif;
+  /* "CryptoKraker", the longest name, is about 5.5em wide: keep it inside the square. */
+  font: 700 min(clamp(16px, calc(var(--q) * 0.15), 27px), calc(var(--q) / 5.8))/1.1 "Cormorant Garamond", serif;
 }
 
 .tile i {
@@ -277,18 +278,21 @@ dd {
   font: 600 12px/1 Inter, sans-serif;
 }
 
-.tile:hover {
-  background: var(--navy);
-  color: #f6efdf;
-}
+/* Hover only where there is a pointer that hovers, so a tap doesn't leave it stuck. */
+@media (hover: hover) {
+  .tile:hover {
+    background: var(--navy);
+    color: #f6efdf;
+  }
 
-.tile:hover i,
-.tile:hover .tile-icon {
-  color: var(--gold);
-}
+  .tile:hover i,
+  .tile:hover .tile-icon {
+    color: var(--gold);
+  }
 
-.tile:hover .tile-icon {
-  transform: translateY(-4px);
+  .tile:hover .tile-icon {
+    transform: translateY(-4px);
+  }
 }
 
 /* A project: the pawn climbs the first file, the score sheet covers the rest */
@@ -370,7 +374,10 @@ dd {
   opacity: 1;
 }
 
-/* The arrow vanishes at once when the pawn moves, and fades back in once it lands. */
+/*
+  The arrow's icon vanishes at once when the pawn moves, and fades back in once
+  it lands. Only the icon fades, so a keyboard user's focus ring stays visible.
+*/
 .arrow {
   z-index: 2;
   display: grid;
@@ -380,27 +387,33 @@ dd {
   background: transparent;
   color: var(--navy);
   cursor: pointer;
-  transition: opacity 0.2s, background 0.15s;
+  transition: background 0.15s;
 }
 
-.arrow:hover {
-  background: #14233f14;
+@media (hover: hover) {
+  .arrow:hover {
+    background: #14233f14;
+  }
 }
 
 .arrow:focus-visible {
   outline-offset: -4px;
 }
 
-.arrow.moving {
-  opacity: 0;
-  pointer-events: none;
-  transition: none;
-}
-
 .arrow svg {
   width: 40%;
   height: 40%;
+  transition: opacity 0.2s;
   animation: bob 1.2s ease-in-out infinite;
+}
+
+.arrow.moving {
+  pointer-events: none;
+}
+
+.arrow.moving svg {
+  opacity: 0;
+  transition: none;
 }
 
 @keyframes bob {
@@ -417,7 +430,7 @@ dd {
 .coord {
   position: absolute;
   left: 8px;
-  color: var(--mute);
+  color: var(--navy);
   font: 600 13px/1 Inter, sans-serif;
 }
 
@@ -508,10 +521,16 @@ dd {
 
 #event {
   font: 700 clamp(38px, 3.6vw, 54px)/1 Caveat, cursive;
+  overflow-wrap: anywhere;
 }
 
 #result {
   font-size: 28px;
+}
+
+/* Hold the result's line even while it's empty, so the sheet doesn't grow at 1–0. */
+#result::before {
+  content: "\200b";
 }
 
 .moves {
@@ -615,11 +634,13 @@ dd {
   }
 }
 
+/* Reserve the button's height, so a centred sheet doesn't jump when it appears. */
 .controls {
   display: flex;
   flex-wrap: wrap;
   gap: 22px;
   align-items: center;
+  min-height: 46px;
   margin-top: 18px;
 }
 
@@ -641,9 +662,9 @@ dd {
   background: #2a4272;
 }
 
-/* Short desktop and laptop screens */
+/* Short desktop and laptop screens, and narrow landscape screens */
 
-@media (width > 820px) and (height <= 780px) {
+@media (width > 820px) and (height <= 780px), (orientation: landscape) and (height <= 780px) {
   :root {
     --hh: 68px;
   }
@@ -699,12 +720,16 @@ dd {
   }
 }
 
-/* Phones: a board 3½ squares wide, centred, with the pawn's file on the left */
+/*
+  Portrait phones and tablets: a board 3½ squares wide, centred, with the
+  pawn's file on the left. On a tall tablet the squares are capped by height,
+  so all five ranks still fit.
+*/
 
-@media (width <= 820px) {
+@media (width <= 820px) and (orientation: portrait) {
   :root {
     --hh: 96px;
-    --q: calc(100vw / 3.5);
+    --q: min(calc(100vw / 3.5), calc((var(--vh) - var(--hh)) / 5));
   }
 
   header {
@@ -761,7 +786,7 @@ dd {
   }
 
   dt {
-    width: 6em;
+    width: 7.5em;
     font-size: 11px;
   }
 
@@ -798,7 +823,11 @@ dd {
     margin: 10px calc(var(--q) * -0.25 + 8px) 10px 8px;
     padding: 14px 12px;
   }
+}
 
+/* A compact score sheet, on portrait phones and short landscape screens */
+
+@media (width <= 820px) and (orientation: portrait), (height <= 500px) and (orientation: landscape) {
   .back {
     margin-bottom: 6px;
   }
@@ -877,6 +906,7 @@ dd {
 
   .controls {
     gap: 14px;
+    min-height: 43px;
     margin-top: 14px;
   }
 
@@ -886,9 +916,9 @@ dd {
   }
 }
 
-/* Short phones */
+/* Short portrait phones */
 
-@media (width <= 820px) and (height <= 700px) {
+@media (width <= 820px) and (orientation: portrait) and (height <= 700px) {
   .card {
     padding: 12px;
   }
@@ -936,6 +966,127 @@ dd {
 @media (width <= 430px) {
   h1 {
     font-size: 25px;
+  }
+}
+
+/* The narrowest phones: shrink the event so "CryptoKraker" fits on one line. */
+@media (width <= 340px) {
+  #event {
+    font-size: 26px;
+  }
+}
+
+/*
+  Short landscape screens: landscape phones, and laptops at 200% zoom. The
+  desktop board with a slimmer header, a compact card and the compact sheet.
+  On the very shortest, the sheet may scroll inside itself.
+*/
+
+@media (height <= 500px) and (orientation: landscape) {
+  :root {
+    --hh: 52px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  nav {
+    gap: 20px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+
+  .card {
+    grid-template-columns: calc(var(--q) * 1.1) 1fr;
+    gap: 0 14px;
+    margin-right: calc(var(--q) * 0.2);
+    padding: 14px;
+  }
+
+  .face {
+    height: calc(var(--q) * 1.3);
+  }
+
+  .role {
+    font-size: 15px;
+  }
+
+  dl {
+    margin-top: 10px;
+  }
+
+  dl div {
+    gap: 10px;
+    padding: 5px 0;
+  }
+
+  dl div:nth-child(n + 2) {
+    display: none;
+  }
+
+  dt {
+    width: 4em;
+    font-size: 11px;
+  }
+
+  dd {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .tile i {
+    font-size: 11px;
+  }
+
+  .coord {
+    left: 5px;
+    font-size: 10px;
+  }
+
+  .coord.letter {
+    right: 5px;
+    bottom: 5px;
+  }
+
+  .sheet {
+    max-height: calc(5 * var(--q) - 16px);
+    margin-left: calc(var(--q) * 0.2);
+    padding: 12px 18px;
+    outline-offset: -6px;
+  }
+
+  .opening {
+    display: none;
+  }
+
+  .back {
+    margin-bottom: 2px;
+  }
+
+  #event {
+    font-size: 30px;
+  }
+
+  .moves th,
+  .moves td {
+    padding: 3px 4px;
+  }
+
+  .move .hand {
+    font-size: 21px;
+  }
+
+  .moves .note {
+    padding-bottom: 6px;
+    font-size: 14px;
+    line-height: 1.38;
+  }
+
+  .controls {
+    margin-top: 10px;
   }
 }
 
