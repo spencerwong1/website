@@ -377,6 +377,7 @@ dd {
 /*
   The arrow's icon vanishes at once when the pawn moves, and fades back in once
   it lands. Only the icon fades, so a keyboard user's focus ring stays visible.
+  No tap highlight: the button moves on tap, so it would flash on the next square.
 */
 .arrow {
   z-index: 2;
@@ -388,6 +389,7 @@ dd {
   color: var(--navy);
   cursor: pointer;
   transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (hover: hover) {
@@ -407,8 +409,14 @@ dd {
   animation: bob 1.2s ease-in-out infinite;
 }
 
+/*
+  The button jumps to the next square at once, so drop its hover tint at once
+  too, or the tint fades out on the square above the pointer.
+*/
 .arrow.moving {
   pointer-events: none;
+  background: transparent;
+  transition: none;
 }
 
 .arrow.moving svg {
