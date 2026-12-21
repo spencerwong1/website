@@ -168,7 +168,7 @@ main {
   gap: 0 clamp(20px, calc(var(--q) * 0.18), 34px);
   align-items: end;
   align-self: center;
-  margin-right: calc(var(--q) * 0.4);
+  margin-right: calc(var(--q) * 0.15);
   padding: clamp(24px, calc(var(--q) * 0.22), 40px);
   border-top: 4px solid var(--navy);
   background: var(--sheet);
@@ -183,10 +183,17 @@ main {
   background: var(--brass);
 }
 
+/*
+  The portrait fills its box, shoulders on the bottom edge. The head is at 45.9%
+  of the image's width, so object-position nudges it to the box's centre:
+  x = (box width / 2 - 0.459 × image width) / (box width - image width).
+  Desktop box 1.45q × 1.8q gives 24%; the other layouts set their own.
+*/
 .face img {
-  align-self: end;
-  width: auto;
+  width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: 24% 100%;
 }
 
 .role {
@@ -780,6 +787,10 @@ dd {
     height: 100px;
   }
 
+  .face img {
+    object-position: 16% 100%;
+  }
+
   .role {
     font-size: 16px;
   }
@@ -931,10 +942,6 @@ dd {
     padding: 12px;
   }
 
-  .face {
-    height: 84px;
-  }
-
   dl div:nth-child(2),
   .opening {
     display: none;
@@ -1010,12 +1017,16 @@ dd {
   .card {
     grid-template-columns: calc(var(--q) * 1.1) 1fr;
     gap: 0 14px;
-    margin-right: calc(var(--q) * 0.2);
+    margin-right: calc(var(--q) * 0.1);
     padding: 14px;
   }
 
   .face {
     height: calc(var(--q) * 1.3);
+  }
+
+  .face img {
+    object-position: 14% 100%;
   }
 
   .role {
