@@ -1,6 +1,6 @@
 # Spencer Wong — Portfolio
 
-A chess-themed personal portfolio for an AI Systems Engineer; themed, not a game.
+A chess-themed personal portfolio for a Graduate AI Systems Engineer; themed, not a game.
 
 **Live:** https://spencerwong1.github.io/website/
 
