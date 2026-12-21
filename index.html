@@ -1,21 +1,89 @@
 <!DOCTYPE html>
 <!--
-  Spencer Wong — Portfolio
-  Placeholder only: see PRD.md for the plan.
-  Use relative paths (the site is served from /website/).
+  Spencer Wong — Portfolio. See PRD.md for the design.
+  Use relative paths: the site is served from /website/.
+  Project content lives in the projects array at the top of script.js.
 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Spencer Wong — Portfolio</title>
+  <title>Spencer Wong — AI Systems Engineer</title>
+  <meta name="description" content="Spencer Wong, AI Systems Engineer at Fujitsu in Sydney. Pick a project and play through its story, one move at a time.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Spencer Wong — AI Systems Engineer">
+  <meta property="og:description" content="Pick a project and play through its story, one move at a time.">
+  <meta property="og:url" content="https://spencerwong1.github.io/website/">
+  <meta property="og:image" content="https://spencerwong1.github.io/website/assets/images/portrait.webp">
+  <meta property="og:image:alt" content="Illustrated portrait of Spencer Wong">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
+  <!-- The chess pieces, drawn once and reused with <use>. -->
+  <svg class="defs" aria-hidden="true">
+    <defs>
+      <g id="base"><path d="M22 100h56l5 12H17z"/><rect x="12" y="114" width="76" height="8" rx="2"/></g>
+      <symbol id="queen" viewBox="0 0 100 124"><circle cx="50" cy="10" r="7"/><path d="M14 28l17 17 8-25 11 21 11-21 8 25 17-17-13 37H27z"/><rect x="25" y="68" width="50" height="7" rx="3"/><path d="M34 78h32c0 10 4 15 9 20H25c5-5 9-10 9-20z"/><use href="#base"/></symbol>
+      <symbol id="rook" viewBox="0 0 100 124"><path d="M22 18h14v10h8V18h12v10h8V18h14v24l-10 9H32l-10-9z"/><path d="M33 54h34l4 44H29z"/><use href="#base"/></symbol>
+      <symbol id="knight" viewBox="0 0 100 124"><path fill-rule="evenodd" d="M43 12l7 11c22 3 33 22 33 46 0 12-3 22-6 29H27c0-17 9-25 19-35-8 1-13 4-18 10-4 4-9 4-12 0-4-4-4-8-1-12l14-23c2-9 5-14 11-17zM42 35a4 4 0 100 8 4 4 0 000-8z"/><use href="#base"/></symbol>
+      <symbol id="bishop" viewBox="0 0 100 124"><circle cx="50" cy="9" r="6"/><path fill-rule="evenodd" d="M50 17c14 10 23 22 23 34 0 7-4 12-9 15H36c-5-3-9-8-9-15 0-12 9-24 23-34zM53 30l-5 17 6 2 5-17z"/><rect x="28" y="68" width="44" height="7" rx="3"/><path d="M37 78h26c0 10 5 15 11 20H26c6-5 11-10 11-20z"/><use href="#base"/></symbol>
+      <symbol id="pawn" viewBox="0 0 100 124"><circle cx="50" cy="32" r="19"/><rect x="30" y="52" width="40" height="7" rx="3"/><path d="M39 61h22c0 17 6 28 15 37H24c9-9 15-20 15-37z"/><use href="#base"/></symbol>
+    </defs>
+  </svg>
+
+  <header>
+    <h1 id="home-link" tabindex="-1"><a href="#">Spencer Wong</a></h1>
+    <nav aria-label="Links">
+      <a href="assets/resume.pdf"><svg aria-hidden="true"><use href="#bishop"/></svg>Resume</a>
+      <a href="https://github.com/spencerwong1"><svg aria-hidden="true"><use href="#knight"/></svg>GitHub</a>
+      <a href="https://linkedin.com/in/spencerwongg"><svg aria-hidden="true"><use href="#rook"/></svg>LinkedIn</a>
+    </nav>
+  </header>
+
+  <!-- The backdrop is the board: everything below sits on its squares. -->
   <main>
-    <h1>Spencer Wong</h1>
-    <p>Portfolio coming soon.</p>
+    <div id="home" class="board">
+      <section class="card" aria-labelledby="about">
+        <h2 class="sr-only" id="about">About</h2>
+        <div class="face"><img src="assets/images/portrait.webp" width="489" height="512" alt="Illustrated portrait of Spencer Wong"></div>
+        <p class="role">AI Systems Engineer<span>at Fujitsu, Sydney</span></p>
+        <dl>
+          <div><dt>Now</dt><dd>Building AI agents and multilingual RAG</dd></div>
+          <div><dt>Studied</dt><dd>UNSW, Computer Science / Commerce</dd></div>
+          <div><dt>Favourite opening</dt><dd>Danish Gambit</dd></div>
+        </dl>
+      </section>
+      <h2 class="sr-only" id="projects-heading">Projects</h2>
+      <ul class="projects" id="projects"></ul>
+    </div>
+
+    <div id="game" class="board" hidden>
+      <div class="file" id="file"></div>
+      <section class="sheet" aria-labelledby="event">
+        <a class="back" href="#">← All projects</a>
+        <p class="form" aria-hidden="true">Score sheet</p>
+        <div class="fields">
+          <div class="field event"><span class="label">Event</span><h2 class="hand" id="event" tabindex="-1">Project</h2></div>
+          <div class="field white"><span class="label">White</span><span class="hand">Spencer Wong</span></div>
+          <div class="field result"><span class="label">Result</span><span class="hand" id="result"></span></div>
+          <div class="field opening"><span class="label">Opening</span><span class="hand" id="opening"></span></div>
+        </div>
+        <table class="moves">
+          <thead><tr><th scope="col">No.</th><th scope="col">Move</th><th scope="col">Notes</th></tr></thead>
+          <tbody id="moves"></tbody>
+        </table>
+        <div class="controls">
+          <button class="again" id="again" type="button" hidden>Pick another project</button>
+          <a id="project-link" href="#" hidden>Open project</a>
+        </div>
+        <p class="sr-only" id="announce" aria-live="polite"></p>
+      </section>
+    </div>
   </main>
 </body>
 </html>
