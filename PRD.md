@@ -43,6 +43,7 @@ It's chess-themed, but not a game. There are no rules to learn: you tap a projec
 - **Promotion:** on e8 the pawn becomes the project's piece, shown faintly on e8 from the start.
 - **Score sheet:** the story panel is a printed chess score sheet covering the rest of the board.
   - Handwritten fields: Event (project name), White (Spencer Wong), Opening (the one-line summary) and Result, which shows 1–0 once the pawn promotes.
+  - Section says what the project is (e.g. "RAG LLM assistant"), and shows on phones too.
   - A No. / Move / Notes grid. Rows start blank. Each move is handwritten in (e5, e6, e7, e8=Q), then its note writes itself out under a printed label.
   - Every story has four moves: **Why, Problem, Build, Result**. The best results carry an annotation: "!!" for brilliant, "!" for great.
 - **End of the story:** "Pick another project" and the project's link.

@@ -1115,3 +1115,50 @@ dd {
     animation: none !important;
   }
 }
+
+/* Score sheet: Section field */
+
+/* Desktop: Event on its own line, then Section, White and Result on one, then Opening. */
+.sheet .fields {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+}
+
+#section {
+  overflow-wrap: anywhere;
+}
+
+.result .label {
+  width: auto;
+}
+
+/* Phones and short landscape screens: one column, with Section under Event. */
+@media (width <= 820px) and (orientation: portrait), (height <= 500px) and (orientation: landscape) {
+  .sheet .fields {
+    grid-template-columns: 1fr;
+  }
+
+  #section {
+    font-size: 18px;
+    line-height: 1.15;
+  }
+}
+
+/*
+  The narrowest phones: drop the Event and Section labels, so the name and
+  what it is each take one line, and keep the end button on one line.
+*/
+@media (width <= 340px) {
+  .event .label,
+  .section .label {
+    display: none;
+  }
+
+  #section {
+    font-size: 17px;
+  }
+
+  .controls .again {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+}
