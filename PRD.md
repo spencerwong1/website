@@ -26,7 +26,7 @@ It's chess-themed, but not a game. There are no rules to learn: you tap a projec
 
 - **Header:** my name, then Resume, GitHub and LinkedIn, each with a small piece icon (bishop, knight, rook).
 - **Backdrop:** a faint cream chessboard, 8 squares wide and 5 ranks tall, that exactly fills the screen below the header. On phones it's about 3½ squares wide, centred. Everything sits on its squares.
-- **Player card** (left four files): portrait, "AI Systems Engineer at Fujitsu, Sydney", then Now, Studied and Favourite opening (Danish Gambit).
+- **Player card** (left four files): portrait, "Graduate AI Systems Engineer at Fujitsu, Sydney", then Now, Studied and Favourite opening (Danish Gambit).
 - **Projects:** a 3×2 block, one project per square. Each shows its piece, its name and its promotion (e.g. "e8=Q").
 
 | Piece | Projects | Why |
