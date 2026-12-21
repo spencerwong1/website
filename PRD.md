@@ -61,7 +61,7 @@ All project content lives in the `projects` array at the top of `script.js`.
 | CryptoKraker | none yet |
 | Chess | https://spencerwong1.github.io/ |
 
-Links: GitHub https://github.com/spencerwong1, LinkedIn https://linkedin.com/in/spencerwongg, Resume `assets/resume.pdf`.
+Links: GitHub https://github.com/spencerwong1, LinkedIn https://linkedin.com/in/spencerwongg, Resume https://spencerwong1.github.io/resume.pdf.
 
 ## Visual direction
 
@@ -89,7 +89,6 @@ Links: GitHub https://github.com/spencerwong1, LinkedIn https://linkedin.com/in/
 
 ## Open items
 
-- A real resume PDF. `assets/resume.pdf` is a placeholder.
 - A link for CryptoKraker, if there is one.
 
 ## Design history

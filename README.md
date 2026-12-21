@@ -41,8 +41,7 @@ website/
 ├── script.js           Project data and interactions
 ├── assets/
 │   ├── images/         Screenshots and social preview image
-│   ├── icons/          Favicon and interface icons
-│   └── resume.pdf      Resume (placeholder)
+│   └── icons/          Favicon and interface icons
 ├── tests/              Browser checks and local server
 ├── .github/workflows/  GitHub Actions
 ├── CLAUDE.md           Workflow and rules for Claude Code
@@ -52,4 +51,4 @@ website/
 
 ## Editing content
 
-All project data lives in one array, `projects`, at the top of `script.js`. Each project has a name, a piece, a one-line lead, a four-move story (Why, Problem, Build, Result) and an optional link and annotation. To update the resume, replace `assets/resume.pdf` and keep the filename.
+All project data lives in one array, `projects`, at the top of `script.js`. Each project has a name, a piece, a one-line lead, a four-move story (Why, Problem, Build, Result) and an optional link and annotation. The header's Resume link points to https://spencerwong1.github.io/resume.pdf, so a new resume is updated there.
