@@ -104,8 +104,11 @@ const LETTER_MS = 16;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 const $ = (id) => document.getElementById(id);
+// Escape data before it goes into an HTML attribute.
+const attr = (value) =>
+  String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const icon = (piece, className) =>
-  `<svg class="${className}" aria-hidden="true"><use href="#${piece}"/></svg>`;
+  `<svg class="${attr(className)}" aria-hidden="true"><use href="#${attr(piece)}"/></svg>`;
 
 let current = null; // the open project
 let step = -1; // the move reached: -1 means the pawn is waiting on e4
@@ -115,7 +118,7 @@ let arrowTimer = 0;
 
 $("projects").innerHTML = projects
   .map(
-    (p) => `<li><a class="tile" href="#${p.id}" title="${p.lead}">${icon(p.piece, "tile-icon")}` +
+    (p) => `<li><a class="tile" href="#${attr(p.id)}" title="${attr(p.lead)}">${icon(p.piece, "tile-icon")}` +
       `<b>${p.name}</b><i aria-hidden="true">e8=${p.letter}</i></a></li>`,
   )
   .join("");
@@ -154,11 +157,21 @@ function paint() {
     row.classList.toggle("later", k > step);
     row.classList.toggle("now", k === step);
   });
-  if (end && document.activeElement === arrow) $("again").focus();
   arrow.hidden = end;
   arrow.style.setProperty("--r", step + 2);
   if (!end) arrow.setAttribute("aria-label", `Move to e${step + 6}: ${steps[step + 1]}`);
   $("again").hidden = !end;
+  $("project-link").hidden = !end || !current.link;
+}
+
+// After paint() has updated what is hidden, move focus so it never drops to <body>:
+// onto "Pick another project" when the story ends, and back onto the arrow when it leaves the end.
+function keepFocus(focused, wasEnd) {
+  const lost = !focused || focused === document.body;
+  if (step === LAST && !wasEnd && (focused === arrow || lost)) $("again").focus();
+  else if (step < LAST && wasEnd && (lost || focused === $("again") || focused === $("project-link"))) {
+    arrow.focus();
+  }
 }
 
 function finishNote() {
@@ -197,12 +210,20 @@ function writeNote(row) {
 
 function move(k) {
   const isNew = k >= written;
+  const focused = document.activeElement;
+  const wasEnd = step === LAST;
   step = k;
   // Hide the arrow before it jumps to the next square, and bring it back once the pawn lands.
-  arrow.classList.add("moving");
+  // With reduced motion the pawn doesn't slide, so the arrow stays.
   clearTimeout(arrowTimer);
-  arrowTimer = setTimeout(() => arrow.classList.remove("moving"), SLIDE_MS);
+  if (reducedMotion.matches) {
+    arrow.classList.remove("moving");
+  } else {
+    arrow.classList.add("moving");
+    arrowTimer = setTimeout(() => arrow.classList.remove("moving"), SLIDE_MS);
+  }
   paint();
+  keepFocus(focused, wasEnd);
   if (k < 0) {
     $("announce").textContent = "Back to e4";
     return;
@@ -240,7 +261,6 @@ function route(moveFocus) {
     $("opening").textContent = p.lead;
     $("ghost-piece").setAttribute("href", `#${p.piece}`);
     $("promoted-piece").setAttribute("href", `#${p.piece}`);
-    $("project-link").hidden = !p.link;
     if (p.link) [$("project-link").textContent, $("project-link").href] = p.link;
     $("moves").innerHTML = p.story.map((text, k) => sheetRow(text, k, p)).join("");
     $("announce").textContent = "";
