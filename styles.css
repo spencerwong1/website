@@ -1,5 +1,947 @@
 /*
-  Spencer Wong — Portfolio styles
-  Placeholder only: design tokens and layout come in the design and build milestones.
+  Spencer Wong — Portfolio styles. See PRD.md for the design.
   Use relative url() paths, e.g. url("assets/images/example.webp").
+
+  The page never scrolls. Below the header, the backdrop is a chessboard of
+  square --q: 8 files by 5 ranks on desktop, 3½ files on phones. The home
+  view and the project view are grids of the same squares, so everything
+  lands on the board.
 */
+
+:root {
+  --paper: #fbf6ea;
+  --sheet: #fffef7;
+  --navy: #14233f;
+  --brass: #d2a64c;
+  --gold: #f0c66d;
+  --mute: #4b5870;
+  --ink: #80601c;
+  --pen: #1f3f9a;
+  --line: #14233f26;
+  --rule: #14233f3d;
+  --tint: #efe3c8;
+  --vh: 100vh;
+  --hh: 84px;
+  --q: min(calc((var(--vh) - var(--hh)) / 5), calc(100vw / 8.4));
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --vh: 100dvh;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: grid;
+  grid-template-rows: var(--hh) minmax(0, 1fr);
+  height: var(--vh);
+  margin: 0;
+  background: var(--paper);
+  color: var(--navy);
+  font: 400 16px/1.5 Inter, sans-serif;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  line-height: 1;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #8a6414;
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+svg {
+  fill: currentcolor;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.sr-only {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Header: the edge of the board */
+
+header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(16px, 2.6vw, 40px);
+  align-items: center;
+  padding: 0 clamp(20px, 4vw, 56px);
+  border-bottom: 1px solid var(--line);
+}
+
+h1 {
+  font-size: clamp(38px, 3.4vw, 50px);
+  white-space: nowrap;
+}
+
+h1 a {
+  text-decoration: none;
+}
+
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+nav {
+  display: flex;
+  gap: 26px;
+}
+
+nav a {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+nav svg {
+  width: 16px;
+  height: 20px;
+  color: var(--ink);
+}
+
+/* The board */
+
+main {
+  position: relative;
+  overflow: auto;
+  background:
+    conic-gradient(var(--tint) 25%, transparent 0 50%, var(--tint) 0 75%, transparent 0)
+    calc(50% + var(--q)) 0 / calc(2 * var(--q)) calc(2 * var(--q));
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, var(--q));
+  grid-template-rows: repeat(5, var(--q));
+  justify-content: center;
+}
+
+/* Home: the player card on the left four files, projects on the right */
+
+.card {
+  display: grid;
+  grid-template-columns: calc(var(--q) * 1.45) 1fr;
+  grid-area: 1 / 1 / span 5 / span 4;
+  gap: 0 clamp(20px, calc(var(--q) * 0.18), 34px);
+  align-items: end;
+  align-self: center;
+  margin-right: calc(var(--q) * 0.4);
+  padding: clamp(24px, calc(var(--q) * 0.22), 40px);
+  border-top: 4px solid var(--navy);
+  background: var(--sheet);
+  box-shadow: 0 18px 50px #14233f22;
+}
+
+.face {
+  display: flex;
+  justify-content: center;
+  height: calc(var(--q) * 1.8);
+  overflow: hidden;
+  background: var(--brass);
+}
+
+.face img {
+  align-self: end;
+  width: auto;
+  height: 100%;
+}
+
+.role {
+  margin: 0;
+  font-size: clamp(17px, calc(var(--q) * 0.12), 21px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.role span {
+  display: block;
+  margin-top: 6px;
+  color: var(--mute);
+  font-size: 0.78em;
+  font-weight: 500;
+}
+
+dl {
+  grid-column: 1 / -1;
+  margin: clamp(16px, calc(var(--q) * 0.14), 26px) 0 0;
+}
+
+dl div {
+  display: flex;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+dt {
+  flex: none;
+  width: 6.5em;
+  padding-top: 2px;
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+dd {
+  margin: 0;
+}
+
+.projects {
+  display: contents;
+}
+
+.projects li {
+  list-style: none;
+}
+
+.projects li:nth-child(1) { grid-area: 2 / 6; }
+.projects li:nth-child(2) { grid-area: 2 / 7; }
+.projects li:nth-child(3) { grid-area: 2 / 8; }
+.projects li:nth-child(4) { grid-area: 3 / 6; }
+.projects li:nth-child(5) { grid-area: 3 / 7; }
+.projects li:nth-child(6) { grid-area: 3 / 8; }
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  width: var(--q);
+  height: var(--q);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tile:focus-visible {
+  outline-offset: -3px;
+}
+
+.tile-icon {
+  width: 30%;
+  height: 37%;
+  transition: transform 0.15s;
+}
+
+.tile b {
+  font: 700 clamp(16px, calc(var(--q) * 0.15), 27px)/1.1 "Cormorant Garamond", serif;
+}
+
+.tile i {
+  color: var(--ink);
+  font: 600 12px/1 Inter, sans-serif;
+}
+
+.tile:hover {
+  background: var(--navy);
+  color: #f6efdf;
+}
+
+.tile:hover i,
+.tile:hover .tile-icon {
+  color: var(--gold);
+}
+
+.tile:hover .tile-icon {
+  transform: translateY(-4px);
+}
+
+/* A project: the pawn climbs the first file, the score sheet covers the rest */
+
+.file {
+  position: relative;
+  grid-area: 1 / 1 / span 5;
+}
+
+.square,
+.pawn,
+.ghost,
+.arrow {
+  position: absolute;
+  left: 0;
+  width: var(--q);
+  height: var(--q);
+}
+
+.square,
+.pawn,
+.arrow {
+  bottom: calc(var(--r) * var(--q));
+}
+
+.square {
+  background: #d2a64c33;
+  opacity: 0;
+  transition: opacity 0.4s, background 0.4s;
+}
+
+.square.passed {
+  opacity: 1;
+  cursor: pointer;
+}
+
+.square.here {
+  opacity: 1;
+  background: #d2a64c80;
+}
+
+.ghost {
+  top: 0;
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+  opacity: 0.14;
+  transition: opacity 0.3s;
+}
+
+.ghost.gone {
+  opacity: 0;
+}
+
+.pawn {
+  display: grid;
+  place-items: center;
+  color: var(--navy);
+  transition: bottom 0.6s ease-in-out;
+}
+
+.file svg {
+  grid-area: 1 / 1;
+  width: 50%;
+  height: 62%;
+  transition: opacity 0.3s;
+}
+
+.pawn svg {
+  filter: drop-shadow(0 6px 6px #14233f40);
+}
+
+.pawn .promoted,
+.pawn.up .pawn-icon {
+  opacity: 0;
+}
+
+.pawn.up .promoted {
+  opacity: 1;
+}
+
+/* The arrow vanishes at once when the pawn moves, and fades back in once it lands. */
+.arrow {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+  transition: opacity 0.2s, background 0.15s;
+}
+
+.arrow:hover {
+  background: #14233f14;
+}
+
+.arrow:focus-visible {
+  outline-offset: -4px;
+}
+
+.arrow.moving {
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
+
+.arrow svg {
+  width: 40%;
+  height: 40%;
+  animation: bob 1.2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(3px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.coord {
+  position: absolute;
+  left: 8px;
+  color: var(--mute);
+  font: 600 13px/1 Inter, sans-serif;
+}
+
+.coord.letter {
+  right: 8px;
+  bottom: 7px;
+  left: auto;
+}
+
+/* The score sheet */
+
+.sheet {
+  position: relative;
+  grid-area: 1 / 2 / span 5 / span 7;
+  align-self: center;
+  max-height: calc(5 * var(--q) - 32px);
+  margin-left: calc(var(--q) * 0.3);
+  padding: clamp(22px, 4vh, 44px) clamp(24px, 3.4vw, 52px);
+  overflow: auto;
+  border: 1px solid var(--rule);
+  outline: 1px solid #14233f2e;
+  outline-offset: -8px;
+  background: var(--sheet);
+  box-shadow: 0 18px 50px #14233f26;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.form {
+  position: absolute;
+  top: clamp(22px, 4vh, 44px);
+  right: 0;
+  left: 0;
+  margin: 0;
+  color: var(--mute);
+  font: 600 11px/1.6 Inter, sans-serif;
+  letter-spacing: 0.32em;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.hand {
+  color: var(--pen);
+  font-family: Caveat, cursive;
+  font-weight: 700;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 28px;
+  margin-top: 4px;
+}
+
+.field {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  min-width: 0;
+  padding: 4px 0 3px;
+  border-bottom: 1px solid #14233f59;
+}
+
+.event,
+.opening {
+  grid-column: 1 / -1;
+}
+
+.label {
+  flex: none;
+  width: 5.6em;
+  color: var(--mute);
+  font: 600 11px/1 Inter, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.field .hand {
+  font-size: 25px;
+  line-height: 1.15;
+}
+
+#event {
+  font: 700 clamp(38px, 3.6vw, 54px)/1 Caveat, cursive;
+}
+
+#result {
+  font-size: 28px;
+}
+
+.moves {
+  width: 100%;
+  margin-top: 16px;
+  border: 1px solid #14233f59;
+  border-collapse: collapse;
+}
+
+.moves th,
+.moves td {
+  padding: 9px 10px;
+  border: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.moves tbody th {
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.moves thead th {
+  background: #14233f0a;
+  color: var(--mute);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.moves thead th:first-child {
+  width: 3.2em;
+}
+
+.moves thead th:nth-child(2) {
+  width: 7.4em;
+}
+
+.move .hand {
+  display: inline-block;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.annotation {
+  margin-left: 3px;
+}
+
+.note {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.note small {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--mute);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.moves tr.later td > span,
+.unwritten {
+  visibility: hidden;
+}
+
+.moves tr.now {
+  background: #fff3cf;
+}
+
+/* A move is written in by hand, then its note writes itself out (see script.js). */
+.moves tr.fresh .move .hand {
+  animation: write 0.5s ease-out;
+}
+
+.moves tr.writing .note small {
+  animation: ink 0.3s 0.45s both;
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes ink {
+  from {
+    opacity: 0;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+#project-link {
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.again {
+  padding: 11px 22px;
+  border: 0;
+  background: var(--navy);
+  color: var(--paper);
+  font: 600 16px/1.5 Inter, sans-serif;
+  cursor: pointer;
+}
+
+.again:hover {
+  background: #2a4272;
+}
+
+/* Short desktop and laptop screens */
+
+@media (width > 820px) and (height <= 780px) {
+  :root {
+    --hh: 68px;
+  }
+
+  h1 {
+    font-size: 38px;
+  }
+
+  dl div {
+    padding: 7px 0;
+  }
+
+  dd {
+    font-size: 15px;
+  }
+
+  .sheet {
+    padding-block: 20px;
+  }
+
+  .form {
+    top: 20px;
+  }
+
+  #event {
+    font-size: 42px;
+  }
+
+  .field .hand {
+    font-size: 21px;
+  }
+
+  .moves {
+    margin-top: 10px;
+  }
+
+  .moves th,
+  .moves td {
+    padding: 7px 8px;
+  }
+
+  .move .hand {
+    font-size: 24px;
+  }
+
+  .note {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .controls {
+    margin-top: 14px;
+  }
+}
+
+/* Phones: a board 3½ squares wide, centred, with the pawn's file on the left */
+
+@media (width <= 820px) {
+  :root {
+    --hh: 96px;
+    --q: calc(100vw / 3.5);
+  }
+
+  header {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 8px;
+    padding: 0 16px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  nav {
+    gap: 20px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+
+  main {
+    background-position: calc(50% - var(--q) / 2) 0;
+  }
+
+  .board {
+    grid-template-columns: repeat(3, var(--q));
+    grid-template-rows: repeat(5, var(--q)) minmax(0, 1fr);
+  }
+
+  .card {
+    grid-template-columns: 84px 1fr;
+    grid-area: 1 / 1 / span 3 / -1;
+    gap: 0 14px;
+    margin: 10px calc(var(--q) * -0.25 + 10px);
+    padding: 16px;
+  }
+
+  .face {
+    height: 100px;
+  }
+
+  .role {
+    font-size: 16px;
+  }
+
+  dl {
+    margin-top: 12px;
+  }
+
+  dl div {
+    gap: 10px;
+    padding: 5px 0;
+  }
+
+  dt {
+    width: 6em;
+    font-size: 11px;
+  }
+
+  dd {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .projects li:nth-child(1) { grid-area: 4 / 1; }
+  .projects li:nth-child(2) { grid-area: 4 / 2; }
+  .projects li:nth-child(3) { grid-area: 4 / 3; }
+  .projects li:nth-child(4) { grid-area: 5 / 1; }
+  .projects li:nth-child(5) { grid-area: 5 / 2; }
+  .projects li:nth-child(6) { grid-area: 5 / 3; }
+
+  .tile i {
+    font-size: 11px;
+  }
+
+  .coord {
+    left: 5px;
+    font-size: 10px;
+  }
+
+  .coord.letter {
+    right: 5px;
+    bottom: 5px;
+  }
+
+  .sheet {
+    grid-area: 1 / 2 / -1 / span 2;
+    align-self: start;
+    max-height: calc(100% - 20px);
+    margin: 10px calc(var(--q) * -0.25 + 8px) 10px 8px;
+    padding: 14px 12px;
+  }
+
+  .back {
+    margin-bottom: 6px;
+  }
+
+  .form,
+  .white,
+  .result {
+    display: none;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .label {
+    width: auto;
+    font-size: 10px;
+  }
+
+  #event {
+    font-size: 36px;
+  }
+
+  .field .hand {
+    font-size: 19px;
+    line-height: 1.2;
+  }
+
+  /* The sheet becomes numbered lines, and only the current move shows its note. */
+  .moves {
+    display: block;
+    margin-top: 8px;
+    border: 0;
+  }
+
+  .moves thead {
+    display: none;
+  }
+
+  .moves tbody {
+    display: block;
+  }
+
+  .moves tr {
+    display: grid;
+    grid-template-columns: 2em 1fr;
+    align-items: baseline;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .moves th,
+  .moves td {
+    display: block;
+    padding: 6px 4px;
+    border: 0;
+  }
+
+  .moves .move {
+    padding: 4px;
+  }
+
+  .move .hand {
+    font-size: 24px;
+  }
+
+  .moves .note {
+    grid-column: 1 / -1;
+    padding: 0 4px 8px;
+    font-size: 15px;
+  }
+
+  .moves tr:not(.now) .note {
+    display: none;
+  }
+
+  .controls {
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .again {
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+}
+
+/* Short phones */
+
+@media (width <= 820px) and (height <= 700px) {
+  .card {
+    padding: 12px;
+  }
+
+  .face {
+    height: 84px;
+  }
+
+  dl div:nth-child(2),
+  .opening {
+    display: none;
+  }
+
+  .back {
+    margin-bottom: 2px;
+  }
+
+  #event {
+    font-size: 30px;
+  }
+
+  .moves tbody th {
+    padding: 3px 4px;
+  }
+
+  .moves .move {
+    padding: 2px 4px;
+  }
+
+  .move .hand {
+    font-size: 21px;
+  }
+
+  .moves .note {
+    padding-bottom: 6px;
+    font-size: 14.5px;
+    line-height: 1.38;
+  }
+
+  .controls {
+    margin-top: 10px;
+  }
+}
+
+@media (width <= 430px) {
+  h1 {
+    font-size: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
