@@ -4,7 +4,7 @@
 
 ## Goal
 
-Recruiters and hiring managers understand who I am and see my best project, Liftature, within 10 seconds and with zero clicks. They leave thinking: "Spencer builds AI systems that work, and measures them."
+Recruiters and hiring managers see who I am and what I've built within 10 seconds, on one screen. They leave thinking: "Spencer builds AI systems that work, and he's fun to work with."
 
 ## Audience
 
@@ -12,140 +12,86 @@ Tech recruiters and engineering hiring managers filling AI, LLM and RAG roles in
 
 ## Concept
 
-**The whole page is a chessboard. My player card sits on it, and each piece is a piece of my work. Tap a piece and the card shows its story.**
+**The page is a chessboard. My projects sit on its squares. Pick one and a pawn tells its story, one move at a time, until it promotes.**
 
-It is chess-themed, but not a game: pieces are buttons, and there are no rules to know.
-
-### Inspiration
-
-[hayeselnut.github.io](https://hayeselnut.github.io/) does this with a Pokémon theme.
-
-| What works there | How we use it |
-|---|---|
-| One theme, fully committed to | The board is the page itself, not a decoration on it |
-| A profile card is the home screen | A player card with portrait, key facts and skills |
-| Tapping an icon swaps the card in place | Tapping a chess piece does the same |
-| Everything is on one screen | The same on desktop |
-
-We do not copy its pixel art, fonts, colours, layout details or typewriter text. We also improve on three things: every piece has a visible name, the best project is promoted on the home screen, and everything works by keyboard.
+It's chess-themed, but not a game. There are no rules to learn: you tap a project, then tap an arrow to move the pawn.
 
 ## Principles
 
-1. **One idea.** If an element isn't the board, the card or a piece, it needs a strong reason to exist.
-2. **Plain words.** The theme is visual. Labels say "Skills" and "Projects", not chess terms.
-3. **Proof first.** Show results before explanation.
+1. **Simple.** Less going on is better. Every element must earn its place.
+2. **One screen.** No page scrolling on desktop or phone.
+3. **The theme lives in the details:** the board, the notation, the promotion and the score sheet. It doesn't come from extra features.
 
-## The screen
+## Home screen
 
-Desktop: card on the left (about 60%), pieces on the right, thin top bar, all without scrolling at 1440×900.
+- **Header:** my name, then Resume, GitHub and LinkedIn, each with a small piece icon (bishop, knight, rook).
+- **Backdrop:** a faint cream chessboard, 8 squares wide and 5 ranks tall, that exactly fills the screen below the header. On phones it's about 3½ squares wide, centred. Everything sits on its squares.
+- **Player card** (left four files): portrait, "AI Systems Engineer at Fujitsu, Sydney", then Now, Studied and Favourite opening (Danish Gambit).
+- **Projects:** a 3×2 block, one project per square. Each shows its piece, its name and its promotion (e.g. "e8=Q").
 
-### 1. Top bar
-My name (returns to the player card), plus Resume, GitHub and LinkedIn.
-
-### 2. Player card (default view)
-- Portrait
-- **Name:** Spencer Wong
-- **Role:** AI Systems Engineer, Fujitsu
-- **Education:** UNSW, Computer Science / Commerce (FinTech)
-- **Based in:** Sydney
-- **Skills:** a short row of plain labels
-- **Featured strip:** "♕ Liftature: RAG assistant, 93% top-5 retrieval, 500+ questions". Tapping it opens Liftature.
-
-The strip is what meets the zero-click goal, so it must be visible on load.
-
-### 3. Pieces
-Four pieces on board squares, each with its name underneath. Liftature is the most prominent.
-
-| Piece | Opens | Why this piece |
+| Piece | Projects | Why |
 |---|---|---|
-| ♕ Queen | Liftature | The strongest piece |
-| ♔ King | Fujitsu | The most important: my current role |
-| ♘ Knight | Ez-mail | Small and nimble |
-| ♖ Rook | MsgHub | Solid, straight lines of communication |
+| Queen | Liftature | The strongest piece, for my best project |
+| Rook | Folio, CryptoKraker | The money projects |
+| Bishop | Dropfinder, Ez-mail | Everyday-life apps |
+| Knight | Chess | My old chessboard portfolio |
 
-### 4. Detail card
-Replaces the player card in the same frame: title, one-line summary, up to three headline results, a short description, tech labels, a link where there is one, and a close button.
+## Project view
 
-### 5. Footer
-"♟ Fancy a game?" linking to https://spencerwong1.github.io/.
-
-## Interaction
-
-- **Hover or focus:** the piece lifts slightly.
-- **Tap:** its square turns brass and the card changes in under 250ms.
-- **Tap again, close, Escape, or my name:** back to the player card.
-- **Shareable views:** each piece has its own link (e.g. `#liftature`), and the browser Back button works.
-- **Nothing else moves.** No intro animation, sound or typewriter text.
-
-## Mobile
-
-The player card comes first, with the four pieces in a row fixed to the bottom of the screen, so they are always in thumb reach. Tapping one swaps the card and returns to its top. Longer cards scroll.
+- **The pawn's file:** the backdrop's first column becomes the e-file, labelled 8–4 and "e". The pawn waits on e4.
+- **Moving:** a gently bouncing arrow sits on the square above the pawn. Tapping it, or pressing ↑, slides the pawn up one square. ↓ steps back. Clicking a square the pawn has passed jumps back to that move. Esc returns to the board.
+- **Promotion:** on e8 the pawn becomes the project's piece, shown faintly on e8 from the start.
+- **Score sheet:** the story panel is a printed chess score sheet covering the rest of the board.
+  - Handwritten fields: Event (project name), White (Spencer Wong), Opening (the one-line summary) and Result, which shows 1–0 once the pawn promotes.
+  - A No. / Move / Notes grid. Rows start blank. Each move is handwritten in (e5, e6, e7, e8=Q), then its note writes itself out under a printed label.
+  - Every story has four moves: **Why, Problem, Build, Result**. The best results carry an annotation: "!!" for brilliant, "!" for great.
+- **End of the story:** "Pick another project" and the project's link.
+- **Shareable:** each project has its own link (e.g. `#liftature`), and the browser Back button works.
 
 ## Content
 
-### ♕ Liftature
-RAG assistant. Live at https://liftature.streamlit.app
+All project content lives in the `projects` array at the top of `script.js`.
 
-- **Headline results:** 93% top-5 retrieval on a 133-question eval; 34% faster (15.1s → 9.9s); 500+ questions from 400+ visits
-- **Supporting detail:** reranker improved results from 71% to 80%; about US$0.002 per answer
+| Project | Link |
+|---|---|
+| Liftature | https://liftature.streamlit.app |
+| Folio | https://spencerwong1.github.io/folio/ |
+| Dropfinder | https://spencerwong1.github.io/dropfinder/ |
+| Ez-mail | https://spencerwong1.github.io/ezmail/ |
+| CryptoKraker | none yet |
+| Chess | https://spencerwong1.github.io/ |
 
-### ♔ Fujitsu, AI Systems Engineer
-- Enterprise GenAI platform for a mining client, with 40+ PRs
-- Research agent built with pydantic-ai and Azure AI Foundry
-- Multilingual RAG and Azure Content Safety
-- Earlier work: SQL injection remediation
-
-### ♘ Ez-mail
-https://spencerwong1.github.io/ezmail/
-
-### ♖ MsgHub
-Built with Python sockets.
-
-### Links
-- GitHub: https://github.com/spencerwong1
-- LinkedIn: https://linkedin.com/in/spencerwongg
-- Email: to be added
+Links: GitHub https://github.com/spencerwong1, LinkedIn https://linkedin.com/in/spencerwongg, Resume `assets/resume.pdf`.
 
 ## Visual direction
 
-- **Board:** large, low-contrast cream squares across the whole page, so text and pieces stand out
-- **Card:** deep navy with cream text and a fine border, like a tournament player card
-- **Accent:** brass, only for the selected square, links and key numbers
-- **Pieces:** one matching set of classic silhouettes, drawn as SVG
-- **Type:** serif headings (Cormorant Garamond or Playfair, chosen in milestone 2) with Inter for body text
+- **Colours:** cream paper `#fbf6ea`, navy `#14233f`, brass `#d2a64c`, and a blue "pen" colour `#1f3f9a` for handwriting.
+- **Type:** Cormorant Garamond for headings, Inter for body text, Caveat for handwriting. All come from Google Fonts.
+- **Pieces:** one matching set of classic silhouettes, drawn as inline SVG.
 
 ## Requirements
 
-- **Accessible:** pieces are real buttons with text labels, focus moves sensibly when the card changes, contrast meets WCAG AA, and `prefers-reduced-motion` is respected.
-- **Fast:** under 300KB in total including the portrait, with Google Fonts as the only external dependency.
-- **Shareable:** Open Graph tags. `og:image` and `og:url` need absolute URLs, the one exception to the path rule below.
-- **Paths:** relative for all CSS, JS, images and internal links, because the site is served from `/website/`.
-- **Maintainable:** plain HTML, CSS and JS. All piece content lives in one array at the top of `script.js`.
+- **Accessible:**
+  - The project squares are links and the arrow is a real button with a label.
+  - Moves are announced to screen readers.
+  - Focus moves sensibly between views.
+  - Contrast meets WCAG 2.2 AA.
+  - `prefers-reduced-motion` turns off the bounce, the slide and the writing.
+- **Fits:** no page scroll at 1440×900, 1280×720, Pixel 7 or 375×667. The story panel fits without scrolling at those sizes too.
+- **Paths:** relative for all CSS, JS, images and internal links, because the site is served from `/website/`. The exceptions are `og:image` and `og:url`, which must be absolute.
+- **Plain:** HTML, CSS and JS with no framework and no build step. Google Fonts is the only external dependency.
 
 ## Non-goals
 
-- No gameplay, legal moves, 3D or "how to play" screens
-- No chess rating, and no skills renamed as "openings"
+- No gameplay, legal moves or "how to play" screens
 - No frameworks or analytics trackers
-- No changes to the old chess repo
+- No changes to the old chess repo, `spencerwong1.github.io`
 
-## Success criteria
+## Open items
 
-- Someone new to the site can say what I do and name Liftature after 10 seconds
-- They tap a piece without being told to
-- Liftature's featured strip is visible on load, on desktop and mobile
-- Lighthouse scores of at least 95 for performance and accessibility
+- A real resume PDF. `assets/resume.pdf` is a placeholder.
+- A link for CryptoKraker, if there is one.
 
-## Open questions
+## Design history
 
-1. Portrait: photo or illustration?
-2. Which 6–8 skills make the card?
-3. What is the one-line story for Ez-mail and for MsgHub?
-
-## Milestones
-
-1. Scaffold and PRD (done)
-2. Design direction: one mockup of the player card and the Liftature card, desktop and mobile
-3. Build
-4. Content polish
-5. Launch, then update resume and LinkedIn links
+Mockups 2–16 are on the `feature/mockups` branch in `mockups/`. Mockup 16 is the design this PRD describes.

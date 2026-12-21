@@ -11,10 +11,10 @@ HTML, CSS and vanilla JavaScript, hosted on GitHub Pages. No framework, no build
 ## Local development
 
 ```sh
-python3 -m http.server 8000
+npm start
 ```
 
-Then open http://localhost:8000. VS Code Live Server also works.
+Then open http://localhost:8000/website/. This serves the repo at `/website/`, like GitHub Pages, so a root-relative path breaks locally too.
 
 The live site is served from `/website/`, so use relative paths for all CSS, JS, images and internal links: `styles.css`, never `/styles.css`.
 
@@ -26,7 +26,7 @@ npx playwright install chromium
 npm run check
 ```
 
-This lints the HTML, CSS and JS, then tests the page in a real browser at desktop and mobile sizes: missing files, script errors, broken internal links, sideways scrolling and accessibility. GitHub Actions runs the same checks on every push to any branch.
+This lints the HTML, CSS and JS, then tests the page in a real browser at four sizes (1440×900, 1280×720, Pixel 7 and 375×667): missing files, script errors, broken internal links, no page scrolling and accessibility. It also plays every project: the pawn moving up the board by arrow and keyboard, promotion after four moves, jumping back, notes writing onto the score sheet (and appearing at once with reduced motion), the sheet fitting without overflow, and routing with the Back button. GitHub Actions runs the same checks on every push to any branch.
 
 ## Deployment
 
@@ -52,4 +52,4 @@ website/
 
 ## Editing content
 
-All project data will live in one array, `projects`, at the top of `script.js`. It is empty until the build milestone. To update the resume, replace `assets/resume.pdf` and keep the filename.
+All project data lives in one array, `projects`, at the top of `script.js`. Each project has a name, a piece, a one-line lead, a four-move story (Why, Problem, Build, Result) and an optional link and annotation. To update the resume, replace `assets/resume.pdf` and keep the filename.
