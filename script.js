@@ -2,7 +2,8 @@
   Spencer Wong — Portfolio script. See PRD.md for the design.
 
   To add or change a project, edit the array below. Each story has four
-  moves: Why, Problem, Build and Result. Optional fields:
+  moves: Why, Problem, Build and Result. Each project also has a section: what
+  it is, written in the score sheet's Section field. Optional fields:
     mark  "!" (great move) or "!!" (brilliant move), shown after the last move
     link  [link text, URL]
 */
@@ -14,6 +15,7 @@ const projects = [
     piece: "queen",
     letter: "Q",
     lead: "Gym advice from real research, with a link to every paper.",
+    section: "RAG LLM assistant",
     story: [
       "I’m a pretty big perfectionist. I try to optimise everything, including the gym.",
       "On GymTok, one creator says protein timing is everything and the next says it doesn’t matter. Nobody links a source.",
@@ -29,6 +31,7 @@ const projects = [
     piece: "rook",
     letter: "R",
     lead: "Every asset, every currency, one number.",
+    section: "iOS app",
     story: [
       "I love watching my investments grow.",
       "But they were spread across stocks, ETFs, crypto and cash in different currencies, with no single place to see one number.",
@@ -43,6 +46,7 @@ const projects = [
     piece: "bishop",
     letter: "B",
     lead: "Skip straight to the beat drop.",
+    section: "Web app · Spotify API",
     story: [
       "I was always trying to time my workout sets to the beat drop of a song.",
       "That meant skipping ahead to find it. Who has time to listen to a whole song?",
@@ -57,6 +61,7 @@ const projects = [
     piece: "bishop",
     letter: "B",
     lead: "An app that makes emails simpler for my parents.",
+    section: "Web app · OpenAI API",
     story: [
       "I’m a first-gen Australian, and English isn’t my parents’ first language.",
       "I kept getting asked to write emails and make phone calls for all sorts of tasks.",
@@ -72,6 +77,7 @@ const projects = [
     piece: "rook",
     letter: "R",
     lead: "Crypto trading, automated with the Kraken API.",
+    section: "Python trading bot",
     story: [
       "They say the best way to make money is with money.",
       "I took that as a challenge to combine my computer science and finance background.",
@@ -85,6 +91,7 @@ const projects = [
     piece: "knight",
     letter: "N",
     lead: "My old portfolio: a chessboard you play to explore.",
+    section: "Interactive web portfolio",
     story: [
       "I wanted a website that showed off my portfolio and my personality.",
       "A plain page wouldn’t do it. Why not make it interactive, engaging and fun?",
@@ -258,6 +265,7 @@ function route(moveFocus) {
   if (current) {
     const p = current;
     $("event").textContent = p.name;
+    $("section").textContent = p.section;
     $("opening").textContent = p.lead;
     $("ghost-piece").setAttribute("href", `#${p.piece}`);
     $("promoted-piece").setAttribute("href", `#${p.piece}`);
